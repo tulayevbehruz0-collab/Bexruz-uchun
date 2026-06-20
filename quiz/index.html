@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz Bot 🎯</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- START SCREEN -->
+  <div class="screen" id="start-screen">
+    <div class="card">
+      <div class="bot-avatar">🤖</div>
+      <h1>Quiz Bot</h1>
+      <p class="subtitle">Bilimingizni sinab ko'ring!</p>
+      <div class="category-list">
+        <button class="category-btn" onclick="startQuiz('umumiy')">🌍 Umumiy bilim</button>
+        <button class="category-btn" onclick="startQuiz('tarix')">📜 Tarix</button>
+        <button class="category-btn" onclick="startQuiz('fan')">🔬 Fan & Texnologiya</button>
+        <button class="category-btn" onclick="startQuiz('sport')">⚽ Sport</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen hidden" id="quiz-screen">
+    <div class="card">
+      <div class="quiz-header">
+        <span id="category-label">📚 Kategoriya</span>
+        <span id="score-label">⭐ 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="question-counter" id="question-counter">Savol 1 / 10</div>
+      <div class="question-text" id="question-text">Savol yuklanmoqda...</div>
+      <div class="options" id="options"></div>
+      <div class="timer-bar">
+        <div class="timer-fill" id="timer-fill"></div>
+      </div>
+      <div class="timer-text" id="timer-text">⏱ 15 soniya</div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="screen hidden" id="result-screen">
+    <div class="card">
+      <div class="result-emoji" id="result-emoji">🏆</div>
+      <h2 id="result-title">Natija</h2>
+      <div class="score-circle">
+        <span id="final-score">0</span>
+        <small>/ <span id="total-q">10</span></small>
+      </div>
+      <p id="result-message">Tabriklaymiz!</p>
+      <div class="result-stats">
+        <div class="stat">
+          <span class="stat-icon">✅</span>
+          <span id="correct-count">0</span>
+          <small>To'g'ri</small>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">❌</span>
+          <span id="wrong-count">0</span>
+          <small>Noto'g'ri</small>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">⏭️</span>
+          <span id="skip-count">0</span>
+          <small>O'tkazilgan</small>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="restartQuiz()">🔄 Qayta o'ynash</button>
+      <button class="btn-secondary" onclick="goHome()">🏠 Bosh sahifa</button>
+    </div>
+  </div>
+
+  <!-- FEEDBACK POPUP -->
+  <div class="feedback-popup hidden" id="feedback-popup">
+    <span id="feedback-icon">✅</span>
+    <span id="feedback-text">To'g'ri!</span>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
